@@ -1,0 +1,180 @@
+.nav-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-overlay);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+/* ── Brand ── */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-2);
+  transition: background var(--transition-fast);
+}
+.nav-brand:hover { background: var(--color-bg); }
+
+.nav-logo {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.nav-brand-name {
+  font-size: var(--font-base);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: -0.2px;
+}
+.nav-brand-tag {
+  font-size: var(--font-xs);
+  color: var(--color-text-tertiary);
+  font-weight: 400;
+}
+
+/* ── Stepper ── */
+.nav-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex: 1;
+  justify-content: center;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: none;
+  border: none;
+  cursor: default;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
+}
+.step-clickable {
+  cursor: pointer;
+}
+.step-clickable:hover {
+  background: var(--color-bg);
+}
+
+.step-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-sm);
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: all var(--transition-base);
+}
+.step-label {
+  font-size: var(--font-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+/* Pending */
+.step-pending .step-circle {
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border-strong);
+  color: var(--color-text-tertiary);
+}
+.step-pending .step-label { color: var(--color-text-tertiary); }
+
+/* Active */
+.step-active .step-circle {
+  background: var(--color-primary);
+  border: 1.5px solid var(--color-primary);
+  color: white;
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+.step-active .step-label {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* Completed */
+.step-completed .step-circle {
+  background: var(--color-success);
+  border: 1.5px solid var(--color-success);
+  color: white;
+}
+.step-completed .step-label { color: var(--color-text-secondary); }
+
+/* Connector line */
+.step-connector {
+  width: 32px;
+  height: 1.5px;
+  background: var(--color-border);
+  flex-shrink: 0;
+  transition: background var(--transition-base);
+}
+.step-connector.active { background: var(--color-success); }
+
+/* ── Job Context ── */
+.nav-context {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  justify-content: flex-end;
+}
+
+.nav-job-pill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-primary-bg);
+  border: 1px solid var(--color-primary-light);
+  border-radius: var(--radius-full);
+  max-width: 220px;
+  animation: fadeIn 0.25s ease both;
+}
+.nav-job-icon { font-size: 12px; }
+.nav-job-title {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--color-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .nav-brand-tag,
+  .step-label,
+  .nav-job-title { display: none; }
+  .nav-inner { padding: 0 var(--space-4); gap: var(--space-4); }
+  .step-item { padding: var(--space-2); }
+  .step-connector { width: 16px; }
+}

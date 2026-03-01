@@ -1,0 +1,309 @@
+/* ════════════════════════════════════════════════════
+   GLOBAL DESIGN SYSTEM — AI Recruiter Assistant
+   Microsoft-aligned enterprise UI
+   ════════════════════════════════════════════════════ */
+
+/* ── CSS Variables ────────────────────────────────── */
+:root {
+  /* Brand Colors */
+  --color-primary:        #0078D4;
+  --color-primary-dark:   #106EBE;
+  --color-primary-light:  #C7E0F4;
+  --color-primary-bg:     #EFF6FC;
+  --color-accent:         #00B7C3;
+
+  /* Neutrals */
+  --color-bg:             #F3F2F1;
+  --color-bg-alt:         #EDEBE9;
+  --color-surface:        #FFFFFF;
+  --color-surface-alt:    #FAF9F8;
+  --color-border:         #E1DFDD;
+  --color-border-strong:  #C8C6C4;
+
+  /* Text */
+  --color-text-primary:   #201F1E;
+  --color-text-secondary: #605E5C;
+  --color-text-tertiary:  #A19F9D;
+  --color-text-inverse:   #FFFFFF;
+
+  /* Semantic */
+  --color-success:        #107C10;
+  --color-success-bg:     #DFF6DD;
+  --color-warning:        #835B00;
+  --color-warning-bg:     #FFF4CE;
+  --color-error:          #C50F1F;
+  --color-error-bg:       #FDE7E9;
+  --color-info:           #0078D4;
+  --color-info-bg:        #EFF6FC;
+
+  /* Tier Colors */
+  --color-tier-top:       #107C10;
+  --color-tier-top-bg:    #DFF6DD;
+  --color-tier-review:    #835B00;
+  --color-tier-review-bg: #FFF4CE;
+  --color-tier-longtail:  #605E5C;
+  --color-tier-longtail-bg: #EDEBE9;
+
+  /* Decision Colors */
+  --color-accepted:       #107C10;
+  --color-accepted-bg:    #DFF6DD;
+  --color-hold:           #835B00;
+  --color-hold-bg:        #FFF4CE;
+  --color-rejected:       #C50F1F;
+  --color-rejected-bg:    #FDE7E9;
+
+  /* Shadows */
+  --shadow-sm:  0 1px 2px rgba(0, 0, 0, 0.10);
+  --shadow-md:  0 2px 8px rgba(0, 0, 0, 0.10);
+  --shadow-lg:  0 4px 16px rgba(0, 0, 0, 0.12);
+  --shadow-xl:  0 8px 32px rgba(0, 0, 0, 0.14);
+
+  /* Border Radius */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Typography */
+  --font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-xs:   11px;
+  --font-sm:   12px;
+  --font-base: 14px;
+  --font-md:   16px;
+  --font-lg:   18px;
+  --font-xl:   20px;
+  --font-2xl:  24px;
+  --font-3xl:  28px;
+  --font-4xl:  32px;
+
+  /* Transitions */
+  --transition-fast:   0.12s ease;
+  --transition-base:   0.20s ease;
+  --transition-slow:   0.35s ease;
+
+  /* Z-index layers */
+  --z-base:    1;
+  --z-overlay: 100;
+  --z-modal:   200;
+  --z-toast:   300;
+
+  /* Spacing aliases — used by CandidateDashboardPage and BiasMonitorPage */
+  --spacing-xs:   var(--space-2);   /* 8px  */
+  --spacing-sm:   var(--space-3);   /* 12px */
+  --spacing-md:   var(--space-4);   /* 16px */
+  --spacing-lg:   var(--space-6);   /* 24px */
+  --spacing-xl:   var(--space-8);   /* 32px */
+  --spacing-xxl:  var(--space-12);  /* 48px */
+
+  /* Font alias */
+  --font-family-main: var(--font-family);
+}
+
+/* ── Reset & Base ─────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-base);
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Typography Utilities ─────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text-primary);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+/* ── Button Base ──────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-family);
+  font-size: var(--font-base);
+  font-weight: 600;
+  line-height: 1.4;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  user-select: none;
+  text-decoration: none;
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  border-color: var(--color-primary);
+}
+.btn-primary:hover { background: var(--color-primary-dark); border-color: var(--color-primary-dark); }
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.btn-secondary:hover { background: var(--color-primary-bg); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
+}
+.btn-ghost:hover { background: var(--color-bg); border-color: var(--color-border-strong); }
+
+.btn-success {
+  background: var(--color-success);
+  color: white;
+  border-color: var(--color-success);
+}
+.btn-success:hover { background: #0B6611; }
+
+.btn-danger {
+  background: var(--color-error);
+  color: white;
+  border-color: var(--color-error);
+}
+.btn-danger:hover { background: #A80D19; }
+
+.btn-warning {
+  background: #FFB900;
+  color: #201F1E;
+  border-color: #FFB900;
+}
+.btn-warning:hover { background: #E0A500; }
+
+.btn-lg {
+  padding: var(--space-3) var(--space-6);
+  font-size: var(--font-md);
+}
+.btn-sm {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-sm);
+}
+
+/* ── Badge ────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-2);
+  font-size: var(--font-xs);
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.badge-top      { background: var(--color-tier-top-bg);      color: var(--color-tier-top); }
+.badge-review   { background: var(--color-tier-review-bg);   color: var(--color-tier-review); }
+.badge-longtail { background: var(--color-tier-longtail-bg); color: var(--color-tier-longtail); }
+.badge-accepted { background: var(--color-accepted-bg);      color: var(--color-accepted); }
+.badge-hold     { background: var(--color-hold-bg);           color: var(--color-hold); }
+.badge-rejected { background: var(--color-rejected-bg);       color: var(--color-rejected); }
+.badge-info     { background: var(--color-info-bg);           color: var(--color-info); }
+
+/* ── Card ─────────────────────────────────────────── */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── Scrollbar ────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-tertiary); }
+
+/* ── Utility ──────────────────────────────────────── */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+.text-center { text-align: center; }
+.text-right  { text-align: right; }
+.flex        { display: flex; }
+.flex-col    { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: var(--space-2); }
+.gap-4 { gap: var(--space-4); }
+
+/* ── Animations ───────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-fadeIn      { animation: fadeIn 0.25s ease both; }
+.animate-slideInRight { animation: slideInRight 0.25s ease both; }
+.animate-scaleIn     { animation: scaleIn 0.20s ease both; }
